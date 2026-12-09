@@ -300,7 +300,7 @@ case "$(uname -m)" in
   arm64 | aarch64) PULL_PLATFORM=(--platform linux/amd64) ;;
 esac
 prepull() {
-  if ! docker pull "${PULL_PLATFORM[@]}" "$1" >/dev/null 2>&1; then
+  if ! docker pull ${PULL_PLATFORM[@]+"${PULL_PLATFORM[@]}"} "$1" >/dev/null 2>&1; then
     echo "[demo] warn: could not pull $1 — the workflow will fail if it is not already local" >&2
   fi
 }
