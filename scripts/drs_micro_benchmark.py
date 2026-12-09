@@ -38,11 +38,15 @@ def stream_once(
     url: str,
     max_bytes: int,
     headers: dict[str, str],
-) -> tuple[float, int]:
+) -> tuple[float, int, str | None]:
+    """Returns wall time, bytes read, and Ferrum's ``X-Ferrum-DRS-Stream-Path``
+    (``plaintext``, ``crypt4gh_decrypt`` or ``crypt4gh_rewrap``) so the JSON
+    says which path the gateway took, not only which one was intended."""
     req = urllib.request.Request(url, headers=headers)
     t0 = time.perf_counter()
     n = 0
     with urllib.request.urlopen(req, timeout=600) as resp:
+        stream_path = resp.headers.get("X-Ferrum-DRS-Stream-Path")
         while True:
             chunk = resp.read(1024 * 256)
             if not chunk:
@@ -51,7 +55,7 @@ def stream_once(
             if max_bytes > 0 and n >= max_bytes:
                 break
     elapsed = time.perf_counter() - t0
-    return elapsed, n
+    return elapsed, n, stream_path
 
 
 def median_p95(values: list[float]) -> dict[str, float]:
@@ -72,9 +76,10 @@ def bench_mode(
     url = f"{base}/ga4gh/drs/v1/objects/{object_id}/stream"
     times: list[float] = []
     nbytes_list: list[int] = []
+    stream_path: str | None = None
     for _ in range(repeat):
         try:
-            elapsed, nbytes = stream_once(url, max_bytes, {})
+            elapsed, nbytes, stream_path = stream_once(url, max_bytes, {})
         except urllib.error.HTTPError as e:
             return {
                 "drs_stream_url": url,
@@ -98,6 +103,7 @@ def bench_mode(
         "object_id": object_id,
         "wall_seconds": med,
         "bytes_transferred": b,
+        "stream_path": stream_path,
         "throughput_mib_s": (b / (1024 * 1024) / med["median"]) if med["median"] > 0 else 0.0,
         "samples": times,
     }
@@ -157,6 +163,7 @@ def main() -> None:
             "bytes_transferred": plain_block["bytes_transferred"],
             "throughput_mib_s": plain_block["throughput_mib_s"],
             "samples": plain_block["samples"],
+            "stream_path": plain_block.get("stream_path"),
         }
 
     if args.encrypted_object_id:
@@ -170,6 +177,7 @@ def main() -> None:
                 "bytes_transferred": enc_block["bytes_transferred"],
                 "throughput_mib_s": enc_block["throughput_mib_s"],
                 "samples": enc_block["samples"],
+                "stream_path": enc_block.get("stream_path"),
                 "note": "Crypt4GH ciphertext in storage; gateway decrypts on /stream when configured",
             }
 
@@ -182,13 +190,18 @@ def main() -> None:
                 "skipped": True,
             }
         else:
-            url = f"{base}/ga4gh/drs/v1/objects/{args.object_id}/stream"
+            # Ferrum re-wraps the header only for objects stored encrypted; on a
+            # plaintext object the header is ignored. Use the encrypted object
+            # when there is one.
+            hdr_object = args.encrypted_object_id or args.object_id
+            url = f"{base}/ga4gh/drs/v1/objects/{hdr_object}/stream"
             hdr = {"X-Crypt4GH-Public-Key": key}
             crypt_times: list[float] = []
             crypt_bytes: list[int] = []
+            hdr_path: str | None = None
             for _ in range(repeat):
                 try:
-                    elapsed, nbytes = stream_once(url, args.max_bytes, hdr)
+                    elapsed, nbytes, hdr_path = stream_once(url, args.max_bytes, hdr)
                 except urllib.error.HTTPError as e:
                     out["crypt4gh"] = {
                         "error": f"HTTP {e.code}",
@@ -212,7 +225,10 @@ def main() -> None:
                     if med_c["median"] > 0
                     else 0.0,
                     "samples": crypt_times,
-                    "note": "Client header path; may match plain if gateway does not re-encrypt for this request",
+                    "object_id": hdr_object,
+                    "stream_path": hdr_path,
+                    "note": "Client header X-Crypt4GH-Public-Key: the gateway re-wraps the header for that key "
+                    "(stream_path crypt4gh_rewrap) when the object is stored encrypted",
                 }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

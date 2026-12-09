@@ -7,12 +7,12 @@
 # Deprecated alias (typo in early docs): FERUM_SRC
 
 # Required unless FERRUM_GA4GH_ALLOW_UNPINNED=1. Empty pin = demo refuses to clone.
-# Ferrum v0.3.2 tag (commit, not the annotated tag object). Stock pin — no overlay.
-Ferrum-git=2bd147c99735866ac9cfb530f62ef984c8efce8b
+# Ferrum v0.3.23 tag (commit, not the annotated tag object). Stock pin — no overlay.
+Ferrum-git=5b0156d39afa4e5f5432348530b3442976d61f5a
 
 # Required for ./run --with-infra clone unless FERRUM_GA4GH_ALLOW_UNPINNED=1.
-# Matches Ferrum VERSIONS.lock GA4GH_INFRA_SHA (tag ga4gh-infra-v0.2.3).
-GA4GH-INFRA-git=613bd14932b57e30cfdca7b413841fe5b07a80fd
+# Matches Ferrum v0.3.23 VERSIONS.lock GA4GH_INFRA_SHA (tag ga4gh-infra-v0.2.13).
+GA4GH-INFRA-git=cb8068b9b18125de3f7594d38bfbda45b2c17c70
 
 # Executor images (compose / WDL / Nextflow)
 Cromwell-image=broadinstitute/cromwell:93-0232cbd

@@ -4,7 +4,7 @@ This demonstration runs a tagged Ferrum on a laptop so a person can see file ing
 
 For someone who wants to watch DRS, WES, and TES on a laptop, and for someone judging what that run is evidence of.
 
-**Status: No public status is recorded** for this demonstration. It follows [Ferrum](https://github.com/SynapticFour/Ferrum) at pin **v0.3.2** (`2bd147c99735866ac9cfb530f62ef984c8efce8b` in [PINNED_VERSIONS.txt](PINNED_VERSIONS.txt)). That pin is deliberate. Registry: WEB-VERSION-001. The website sentence is this demo pin. It is not the current Ferrum git tag. The pin is not a statement that Ferrum's default branch is v0.3.2. Ferrum's default branch is newer. The pin is not "current Ferrum is v0.3.2".
+**Status: No public status is recorded** for this demonstration. It follows [Ferrum](https://github.com/SynapticFour/Ferrum) at pin **v0.3.23** (`5b0156d39afa4e5f5432348530b3442976d61f5a` in [PINNED_VERSIONS.txt](PINNED_VERSIONS.txt)). That pin is deliberate. Registry: WEB-VERSION-001. The website sentence is this demo pin. It was the newest Ferrum tag when the pin moved (9 December 2026). Later Ferrum tags and the default branch are not covered until the pin moves again, so the pin is not "current Ferrum is v0.3.23".
 
 ## What a run shows
 
