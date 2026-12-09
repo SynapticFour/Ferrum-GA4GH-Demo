@@ -108,8 +108,8 @@ def main() -> None:
             "applied": False,
             "paths": [],
             "note": (
-                "Pin is Ferrum v0.3.1. TES poll and residency hash live upstream. "
-                "No vendor/ferrum-overlay rsync."
+                "No overlay since Ferrum v0.3.1; the pin is ferrum_git_pin above. "
+                "TES poll and residency hash live upstream. No vendor/ferrum-overlay rsync."
             ),
         },
         "security_demo_only": [

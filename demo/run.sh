@@ -202,7 +202,7 @@ if [[ "${FERRUM_GA4GH_WITH_INFRA:-0}" == "1" ]]; then
   fi
 fi
 
-echo "[demo] using stock Ferrum pin (no overlay; TES/residency honesty is in v0.3.1)..."
+echo "[demo] using stock Ferrum pin (no overlay since v0.3.1)..."
 if [[ -d "$FERRUM_SRC/.git" ]]; then
   git -C "$FERRUM_SRC" checkout HEAD -- \
     crates/ferrum-drs/src/repo.rs \
