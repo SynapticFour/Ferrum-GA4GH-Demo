@@ -302,7 +302,18 @@ esac
 prepull() {
   if ! docker pull ${PULL_PLATFORM[@]+"${PULL_PLATFORM[@]}"} "$1" >/dev/null 2>&1; then
     echo "[demo] warn: could not pull $1 — the workflow will fail if it is not already local" >&2
+    return 0
   fi
+  # `docker pull repo:tag@sha256:…` stores the image untagged (TAG <none>). Cromwell's
+  # local hash lookup matches repository and tag, so it reports the image "not found"
+  # and the call fails (No coercion … Containers to 'String?'). Tag it explicitly.
+  case "$1" in
+    *:*@sha256:*)
+      local repo_tag="${1%@*}" digest="${1#*@}"
+      docker tag "${repo_tag%:*}@${digest}" "$repo_tag" >/dev/null 2>&1 \
+        || echo "[demo] warn: could not tag ${repo_tag%:*}@${digest} as $repo_tag" >&2
+      ;;
+  esac
 }
 prepull broadinstitute/cromwell:93-0232cbd
 prepull broadinstitute/gatk:4.4.0.0@sha256:044112d3d70603732d4a654ecaee33919cf9d45332d47268f5f1697b6ed558ed
