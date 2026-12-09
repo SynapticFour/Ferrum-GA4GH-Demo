@@ -202,7 +202,7 @@ if [[ "${FERRUM_GA4GH_WITH_INFRA:-0}" == "1" ]]; then
   fi
 fi
 
-echo "[demo] using stock Ferrum pin (no overlay; TES/residency honesty is in v0.3.1)..."
+echo "[demo] using stock Ferrum pin (no overlay since v0.3.1)..."
 if [[ -d "$FERRUM_SRC/.git" ]]; then
   git -C "$FERRUM_SRC" checkout HEAD -- \
     crates/ferrum-drs/src/repo.rs \
@@ -291,8 +291,32 @@ echo "[demo] building & starting Ferrum stack (docker compose)..."
 )
 
 echo "[demo] pre-pull workflow images (best-effort; skip if offline)..."
-docker pull broadinstitute/cromwell:93-0232cbd >/dev/null 2>&1 || true
-docker pull broadinstitute/gatk:4.4.0.0@sha256:044112d3d70603732d4a654ecaee33919cf9d45332d47268f5f1697b6ed558ed >/dev/null 2>&1 || true
+# Cromwell, GATK and Nextflow images are amd64-only. On arm64 hosts pull them for
+# linux/amd64 explicitly: a plain pull fails there ("no matching manifest"), and
+# Cromwell's local hash lookup then reports the GATK image as "not found" and fails
+# the call (seen after `docker system prune -a` removed a previously pulled copy).
+PULL_PLATFORM=()
+case "$(uname -m)" in
+  arm64 | aarch64) PULL_PLATFORM=(--platform linux/amd64) ;;
+esac
+prepull() {
+  if ! docker pull ${PULL_PLATFORM[@]+"${PULL_PLATFORM[@]}"} "$1" >/dev/null 2>&1; then
+    echo "[demo] warn: could not pull $1 — the workflow will fail if it is not already local" >&2
+    return 0
+  fi
+  # `docker pull repo:tag@sha256:…` stores the image untagged (TAG <none>). Cromwell's
+  # local hash lookup matches repository and tag, so it reports the image "not found"
+  # and the call fails (No coercion … Containers to 'String?'). Tag it explicitly.
+  case "$1" in
+    *:*@sha256:*)
+      local repo_tag="${1%@*}" digest="${1#*@}"
+      docker tag "${repo_tag%:*}@${digest}" "$repo_tag" >/dev/null 2>&1 \
+        || echo "[demo] warn: could not tag ${repo_tag%:*}@${digest} as $repo_tag" >&2
+      ;;
+  esac
+}
+prepull broadinstitute/cromwell:93-0232cbd
+prepull broadinstitute/gatk:4.4.0.0@sha256:044112d3d70603732d4a654ecaee33919cf9d45332d47268f5f1697b6ed558ed
 if [[ "${FERRUM_GA4GH_CALLER}" == "gatk-rs" ]]; then
   docker pull "${FERRUM_GA4GH_GATK_RS_IMAGE}" >/dev/null 2>&1 || true
   docker pull quay.io/biocontainers/htslib:1.19--h5e77b09_0 >/dev/null 2>&1 || true

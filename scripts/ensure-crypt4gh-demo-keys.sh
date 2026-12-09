@@ -26,7 +26,15 @@ from pathlib import Path
 sec, pub = Path(sys.argv[1]), Path(sys.argv[2])
 from crypt4gh.keys.c4gh import generate
 
-generate(str(sec), str(pub), callback=lambda _prompt: b"")
+import inspect
+
+# crypt4gh < 1.7: generate(seckey, pubkey, callback=None, comment=None)
+# crypt4gh >= 1.7: generate(seckey, pubkey, passphrase, comment)
+params = inspect.signature(generate).parameters
+if "callback" in params:
+    generate(str(sec), str(pub), callback=lambda _prompt: b"")
+else:
+    generate(str(sec), str(pub), None, None)
 print(f"[demo] wrote {sec} and {pub} (empty passphrase, demo-only)")
 PY
 chmod 600 "$SEC"
