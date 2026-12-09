@@ -12,7 +12,7 @@ A green `./run` is pipeline smoke on the pinned tag. It is not a GIAB publicatio
 
 ## Pin
 
-The `./run` pin is Ferrum **v0.3.2**, commit `2bd147c99735866ac9cfb530f62ef984c8efce8b`, in [PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt). That pin is deliberate. Registry: WEB-VERSION-001. The website sentence is this demo pin. It is not the current Ferrum git tag. Ferrum's default branch is newer. The pin is not "current Ferrum is v0.3.2".
+The `./run` pin is Ferrum **v0.3.23**, commit `5b0156d39afa4e5f5432348530b3442976d61f5a`, in [PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt). That pin is deliberate. Registry: WEB-VERSION-001. The website sentence is this demo pin. It was the newest Ferrum tag when the pin moved (9 December 2026). Later tags and the default branch are not covered until the pin moves again. The pin is not "current Ferrum is v0.3.23".
 
 ## Security of the demo posture
 

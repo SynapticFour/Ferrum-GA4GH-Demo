@@ -43,6 +43,28 @@ Track important architectural and operational decisions here.
 
 ---
 
+### 2026-12-09 - Pin Ferrum v0.3.23; explicit encrypt flag on every ingest
+
+- **Context:** The pin stayed on v0.3.2 from v0.3.3 to v0.3.22 (RELEASING.md asks
+  for a bump the same week as a Ferrum tag). Ferrum v0.3.23 encrypts uploads with
+  Crypt4GH by default (Ferrum ADR-041), serves plaintext over htsget, re-wraps the
+  header for `X-Crypt4GH-Public-Key` on encrypted objects, and uses `time`
+  instead of `chrono` with unchanged wire formats.
+- **Decision:** Pin `Ferrum-git` to the v0.3.23 commit and `GA4GH-INFRA-git` to
+  the ga4gh-infra commit in Ferrum v0.3.23 `VERSIONS.lock`. Every DRS ingest sends
+  `encrypt=true` or `encrypt=false`, so the plain pass is plaintext again and not
+  Ferrum's new default. The DRS micro-benchmark records Ferrum's
+  `X-Ferrum-DRS-Stream-Path` per leg and sends the client-key header for the
+  encrypted object. The primary `./run` pass stays plaintext, so its numbers stay
+  comparable with earlier runs.
+- **Consequences:** No result in this repository is evidence for v0.3.23 until a
+  full `./run` (and `./run --macro`) on a capable machine writes a new
+  `results/RUN_MANIFEST.json`. `--with-infra` moves to ga4gh-infra v0.2.13 and
+  needs its own run. Website claim WEB-VERSION-001 moves with the pin, after
+  that run.
+
+---
+
 ### 2026-08-16 - Pin Ferrum v0.3.1; retire overlay
 
 - **Context:** Honesty fixes (TES poll, residency microsecond Zulu) landed on Ferrum main and shipped as **v0.3.1**.

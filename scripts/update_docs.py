@@ -134,9 +134,9 @@ def _publication_block(
     lines.append(
         "| JSON key | What is measured |\n"
         "|----------|------------------|\n"
-        "| `plain` | `ref_fasta` ingested **without** `encrypt=true`; raw bytes from storage |\n"
-        "| `crypt4gh_at_rest` | Second `ref_fasta` object (after `encrypt=true` ingest); **server decrypt** on `GET .../stream` |\n"
-        "| `crypt4gh` | Optional: same URL as `plain` with header `X-Crypt4GH-Public-Key` (PEM is normalized to **one-line base64** in the client). Stock Ferrum often does **not** re-encrypt for anonymous requests; row omitted if skipped. |\n\n"
+        "| `plain` | `ref_fasta` ingested with `encrypt=false` (Ferrum's default is encrypted since v0.3.23); raw bytes from storage, `stream_path` `plaintext` |\n"
+        "| `crypt4gh_at_rest` | Second `ref_fasta` object (after `encrypt=true` ingest); **server decrypt** on `GET .../stream`, `stream_path` `crypt4gh_decrypt` |\n"
+        "| `crypt4gh` | Optional: same URL as `plain` with header `X-Crypt4GH-Public-Key` (PEM is normalized to **one-line base64** in the client). Sent for the **encrypted** object; Ferrum re-wraps only the header for that key (`stream_path` `crypt4gh_rewrap`). Row omitted if skipped. |\n\n"
     )
     lines.append("**DRS micro medians (wall time, seconds):**\n\n")
     lines.append("| Mode | Median (s) |\n|------|------------|\n")
@@ -319,7 +319,7 @@ def main() -> None:
         phase2_md = f"""
 ## Phase 2 macro (plain vs Crypt4GH at-rest ingest)
 
-{eng_line} — two DRS ingests on one stack: **plaintext blobs** vs **`encrypt=true`** (node key in `demo/fixtures/crypt4gh-node/`). The engine still localizes via `GET .../stream`; the gateway decrypts at rest when `is_encrypted` (see Ferrum DRS stream handler). Pipeline wall time **includes** ingest, DRS micro-bench, WES, and hap.py.
+{eng_line} — two DRS ingests on one stack: **plaintext blobs** (`encrypt=false`; Ferrum encrypts by default since v0.3.23) vs **`encrypt=true`** (node key in `demo/fixtures/crypt4gh-node/`). The engine still localizes via `GET .../stream`; the gateway decrypts at rest when `is_encrypted` (see Ferrum DRS stream handler). Pipeline wall time **includes** ingest, DRS micro-bench, WES, and hap.py.
 
 | Profile | Time (s) | WES run | Precision | Recall | F1 |
 |---------|----------|---------|-----------|--------|-----|

@@ -22,8 +22,9 @@ def post_multipart_curl(
         "-F",
         f"name={name}",
     ]
-    if encrypt:
-        cmd += ["-F", "encrypt=true"]
+    # Ferrum >= v0.3.23 encrypts uploads by default (ADR-041). Say so either way,
+    # so the "plain" pass really stores plaintext.
+    cmd += ["-F", f"encrypt={'true' if encrypt else 'false'}"]
     cmd.append(url)
     out = subprocess.check_output(cmd, text=True)
     return json.loads(out)["id"]

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Ferrum pin v0.3.23** (from v0.3.2), ga4gh-infra pin to the commit in Ferrum v0.3.23 `VERSIONS.lock` (v0.2.13). Ferrum now encrypts uploads by default, so every DRS ingest sends `encrypt=true` or `encrypt=false`; without that the "plain" pass would have been encrypted. `drs_micro.json` records `stream_path` (`plaintext`, `crypt4gh_decrypt`, `crypt4gh_rewrap`) per leg, and the `X-Crypt4GH-Public-Key` leg uses the encrypted object (Ferrum re-wraps only encrypted objects). Docs name v0.3.23. No new run is recorded yet.
 - **Pi installer** — `install-ferrum-edge.sh` matches Ferrum ADR-026: Raspberry Pi 5, 8 GB, 64-bit, data on USB SSD or NVMe, Ferrum cap 3072 MB.
 - **Crypt4GH keys** — `node.sec` / `node.pub` generated at `./run` (gitignored). Previously committed private key is burned. Git history still contains the old blob; **history rewrite is not planned** (accepted residual risk, 2026-08-17).
 - **docker-socket-proxy** — pin `tecnativa/docker-socket-proxy:0.3.0` by index digest; `EXEC=0` / `VOLUMES=0` (Ferrum TES uses bollard create/start/logs/pull + `NetworkMode`, not docker exec or the Volumes API). Nested TES may still bind the host socket (`FERRUM_TES_DOCKER_MOUNT_SOCKET=1`). Not a hospital TES posture.
