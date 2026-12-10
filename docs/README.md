@@ -44,7 +44,7 @@ Every document under `docs/`, grouped as a tutorial, how-to guides, reference, a
 | Document | What it is |
 |----------|------------|
 | [WHAT-A-RUN-SHOWS.md](WHAT-A-RUN-SHOWS.md) | What a successful run demonstrates, and what it does not. |
-| [FOR-EVALUATORS.md](FOR-EVALUATORS.md) | The deliberate v0.3.23 pin, and how to read a run. |
+| [FOR-EVALUATORS.md](FOR-EVALUATORS.md) | The deliberate v0.3.24 pin, and how to read a run. |
 | [architecture.md](architecture.md) | How the demo containers are wired. |
 | [PERSONA.md](PERSONA.md) | Who the walkthrough is written for. |
 

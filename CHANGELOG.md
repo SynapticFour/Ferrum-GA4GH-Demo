@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Ferrum pin v0.3.24**, ga4gh-infra v0.2.15. No new `./run` recorded.
 - **GATK image tag for Cromwell** — `docker pull repo:tag@sha256:…` leaves the image untagged; Cromwell's local hash lookup matches repository and tag and then fails the call (`No coercion defined from … Containers to 'String?'`, EXECUTOR_ERROR). The pre-pull now tags `repo@digest` as `repo:tag`.
 - **Workflow image pre-pull on Apple Silicon** — Cromwell and GATK are pulled with `--platform linux/amd64` on arm64 hosts, and a failed pull now prints a warning instead of being silent. Without a local GATK image Cromwell's local hash lookup reported it "not found" and the call failed with `No coercion defined from ... Containers to String?` (EXECUTOR_ERROR), e.g. after `docker system prune -a`.
 - **Static docker CLI download** — `ensure_docker_cli_static.sh` asked for `SHA256SUMS`, which download.docker.com does not publish, so a run without a cached CLI stopped with curl 404. It now verifies `docker-<ver>.tgz.sha256` and defaults to 29.10.1 (Docker publishes `.sha256` files only for current releases). `DOCKER_STATIC_VERSION` still overrides.
