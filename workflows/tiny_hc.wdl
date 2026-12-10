@@ -69,7 +69,11 @@ task HaplotypeCaller {
   }
 
   runtime {
-    docker: "broadinstitute/gatk:4.4.0.0@sha256:044112d3d70603732d4a654ecaee33919cf9d45332d47268f5f1697b6ed558ed"
+    # Tag only. Cromwell 93 with Ferrum's `hash-lookup { method = "local" }`
+    # looks up `broadinstitute/gatk@sha256:…` (no tag) and then cannot coerce
+    # `name:tag@sha256` to a docker image string (issue #16). `./run` still
+    # pulls the digest in PINNED_VERSIONS.txt and tags it as 4.4.0.0.
+    docker: "broadinstitute/gatk:4.4.0.0"
     memory: "4 GB"
     cpu: 2
   }

@@ -1,36 +1,36 @@
 {
   "note": "DRS URIs use the gateway hostname Cromwell containers resolve on the compose network.",
-  "encrypt_at_ingest": true,
+  "encrypt_at_ingest": false,
   "objects": {
     "input_bam": {
-      "drs_uri": "drs://ferrum-gateway:8080/01M02QS1J9B8YCTMD5G7CQ9455",
-      "object_id": "01M02QS1J9B8YCTMD5G7CQ9455",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1J9B8YCTMD5G7CQ9455/stream"
+      "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAK2K44X5KK6MT2HTTK5",
+      "object_id": "01M9G2NAK2K44X5KK6MT2HTTK5",
+      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAK2K44X5KK6MT2HTTK5/stream"
     },
     "input_bam_index": {
-      "drs_uri": "drs://ferrum-gateway:8080/01M02QS1MAA5YPRRKAGWTT9FVY",
-      "object_id": "01M02QS1MAA5YPRRKAGWTT9FVY",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1MAA5YPRRKAGWTT9FVY/stream"
+      "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAKP6EGECCPT1FRH68KX",
+      "object_id": "01M9G2NAKP6EGECCPT1FRH68KX",
+      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAKP6EGECCPT1FRH68KX/stream"
     },
     "ref_fasta": {
-      "drs_uri": "drs://ferrum-gateway:8080/01M02QS1MWX4ZXJ3R2JFT91QCB",
-      "object_id": "01M02QS1MWX4ZXJ3R2JFT91QCB",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1MWX4ZXJ3R2JFT91QCB/stream"
+      "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAKYWXXW27FQSS8PG010",
+      "object_id": "01M9G2NAKYWXXW27FQSS8PG010",
+      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAKYWXXW27FQSS8PG010/stream"
     },
     "ref_fasta_index": {
-      "drs_uri": "drs://ferrum-gateway:8080/01M02QS1NF14B5YZ4Q987T2A3G",
-      "object_id": "01M02QS1NF14B5YZ4Q987T2A3G",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1NF14B5YZ4Q987T2A3G/stream"
+      "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAM7TJM7X9B50KREFGCH",
+      "object_id": "01M9G2NAM7TJM7X9B50KREFGCH",
+      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAM7TJM7X9B50KREFGCH/stream"
     },
     "truth_vcf": {
-      "drs_uri": "drs://ferrum-gateway:8080/01M02QS1P1DGDCCWT2SNQPNTJH",
-      "object_id": "01M02QS1P1DGDCCWT2SNQPNTJH",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1P1DGDCCWT2SNQPNTJH/stream"
+      "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAMF2VVBGSA2GVATV6GP",
+      "object_id": "01M9G2NAMF2VVBGSA2GVATV6GP",
+      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAMF2VVBGSA2GVATV6GP/stream"
     },
     "truth_vcf_index": {
-      "drs_uri": "drs://ferrum-gateway:8080/01M02QS1PH3VVKS7C8MECKSEGN",
-      "object_id": "01M02QS1PH3VVKS7C8MECKSEGN",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1PH3VVKS7C8MECKSEGN/stream"
+      "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAMQ1EWGEE9C8CD27FDB",
+      "object_id": "01M9G2NAMQ1EWGEE9C8CD27FDB",
+      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAMQ1EWGEE9C8CD27FDB/stream"
     }
   }
 }

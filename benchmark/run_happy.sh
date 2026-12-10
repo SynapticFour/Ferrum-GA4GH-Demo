@@ -24,7 +24,10 @@ fi
 
 echo "[happy] running hap.py (vcfeval)..."
 
-docker run --rm --platform "$HAPPY_PLATFORM" \
+# micromamba's default user cannot write a host results directory owned by
+# the person who started ./run. Run as root inside the container so hap.py
+# can create /work/results/happy.*.
+docker run --rm --platform "$HAPPY_PLATFORM" --user 0:0 \
   -v "$ROOT:/work" \
   "$IMAGE" \
   hap.py /work/data/truth_slice.vcf.gz /work/results/query.vcf.gz \
