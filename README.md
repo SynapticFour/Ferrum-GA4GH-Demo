@@ -4,7 +4,7 @@ This demonstration runs a tagged Ferrum on a laptop so a person can see file ing
 
 For someone who wants to watch DRS, WES, and TES on a laptop, and for someone judging what that run is evidence of.
 
-**Status: No public status is recorded** for this demonstration. It follows [Ferrum](https://github.com/SynapticFour/Ferrum) at pin **v0.3.24**, commit `4c5a20d87bf5cb87e6ce8b18f19df2584a564351` in [PINNED_VERSIONS.txt](PINNED_VERSIONS.txt), which is tag v0.3.24 and main on 10 December 2026. `./run --with-infra` clones ga4gh-infra `e228e83a6458e6a24945305190f5cfae821c6beb` (tag ga4gh-infra-v0.2.15). Ferrum VERSIONS.lock still names ga4gh-infra-v0.2.14, which published no images. Registry: WEB-VERSION-001. That claim moves after a recorded `./run` of this pin. The table below is an earlier pipeline smoke, not a run of v0.3.24.
+**Status: No public status is recorded** for this demonstration. It follows [Ferrum](https://github.com/SynapticFour/Ferrum) at pin **v0.3.24**, commit `4c5a20d87bf5cb87e6ce8b18f19df2584a564351` in [PINNED_VERSIONS.txt](PINNED_VERSIONS.txt), which is tag v0.3.24 and main on 10 December 2026. `./run --with-infra` clones ga4gh-infra `e228e83a6458e6a24945305190f5cfae821c6beb` (tag ga4gh-infra-v0.2.15). Ferrum VERSIONS.lock still names ga4gh-infra-v0.2.14, which published no images. Registry: WEB-VERSION-001. The table below is the 10 December 2026 default `./run` (WDL/Cromwell) of this pin. Nextflow and `./run --macro` were not part of that run.
 
 ## What a run shows
 
@@ -69,14 +69,14 @@ This table is a **pipeline smoke**: the stack ingested via DRS, ran WES→TES, a
 | Dataset | Synthetic GIAB-style subset (22:1700-2300) — pipeline smoke, not a GIAB publication benchmark |
 | Caller uses truth `--alleles` | no |
 | hap.py | ran (blind caller). F1 0 is expected on this tiny synthetic interval (GATK may emit no variants) — not a Ferrum failure. Numbers: docs/benchmark.md |
-| Runtime (demo) | 51 s |
-| WES engine | nextflow |
-| DRS stream plain `ref_fasta` (median s) | 0.006153832946438342 |
+| Runtime (demo) | 150 s |
+| WES engine | wdl |
+| DRS stream plain `ref_fasta` (median s) | 0.004546146999928169 |
 | DRS stream Crypt4GH **at-rest** (median s, server decrypt) | n/a (`./run --macro` merges this) |
 | DRS stream client header `X-Crypt4GH-Public-Key` (median s) | n/a (set `FERRUM_GA4GH_CRYPT4GH_PUBKEY` for header leg) |
 | DRS micro repetitions (n) | 3 |
 | BAM slice (on disk) | 847 B |
-| WES run | `01M03CB216RJ2R4T2G5N1JX3X3` |
+| WES run | `01M9G2NAPARQ93ZAVKG2HC4CC7` |
 
 <!-- GA4GH_BENCHMARK_TABLE_END -->
 

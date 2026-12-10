@@ -1,9 +1,9 @@
 {
-  "TinyGermlineHC.input_bam": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1J9B8YCTMD5G7CQ9455/stream",
-  "TinyGermlineHC.input_bam_index": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1MAA5YPRRKAGWTT9FVY/stream",
-  "TinyGermlineHC.ref_fasta": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1MWX4ZXJ3R2JFT91QCB/stream",
-  "TinyGermlineHC.ref_fasta_index": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1NF14B5YZ4Q987T2A3G/stream",
-  "TinyGermlineHC.truth_vcf": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1P1DGDCCWT2SNQPNTJH/stream",
-  "TinyGermlineHC.truth_vcf_index": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M02QS1PH3VVKS7C8MECKSEGN/stream",
+  "TinyGermlineHC.input_bam": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAK2K44X5KK6MT2HTTK5/stream",
+  "TinyGermlineHC.input_bam_index": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAKP6EGECCPT1FRH68KX/stream",
+  "TinyGermlineHC.ref_fasta": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAKYWXXW27FQSS8PG010/stream",
+  "TinyGermlineHC.ref_fasta_index": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAM7TJM7X9B50KREFGCH/stream",
+  "TinyGermlineHC.truth_vcf": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAMF2VVBGSA2GVATV6GP/stream",
+  "TinyGermlineHC.truth_vcf_index": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAMQ1EWGEE9C8CD27FDB/stream",
   "TinyGermlineHC.interval": "22:1700-2300"
 }

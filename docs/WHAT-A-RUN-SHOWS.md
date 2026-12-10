@@ -15,6 +15,6 @@ The numbers in the README table and in [benchmark.md](benchmark.md) are pipeline
 
 ## Pin
 
-[PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt) sets `Ferrum-git` to `4c5a20d87bf5cb87e6ce8b18f19df2584a564351`, which is tag v0.3.24 and main on 10 December 2026. `./run --with-infra` clones ga4gh-infra `e228e83a6458e6a24945305190f5cfae821c6beb` (tag ga4gh-infra-v0.2.15). Ferrum VERSIONS.lock still names ga4gh-infra-v0.2.14, which published no images. Registry: WEB-VERSION-001. That claim moves after a recorded `./run` of this pin. No result in this repository is evidence for v0.3.24 until `./run` writes `results/RUN_MANIFEST.json`. The README table is an earlier pipeline smoke, not a run of v0.3.24.
+[PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt) sets `Ferrum-git` to `4c5a20d87bf5cb87e6ce8b18f19df2584a564351`, which is tag v0.3.24 and main on 10 December 2026. `./run --with-infra` clones ga4gh-infra `e228e83a6458e6a24945305190f5cfae821c6beb` (tag ga4gh-infra-v0.2.15). Ferrum VERSIONS.lock still names ga4gh-infra-v0.2.14, which published no images. Registry: WEB-VERSION-001. The README table is the 10 December 2026 default `./run` (WDL/Cromwell) of this pin: DRS ingest, WES run `01M9G2NAPARQ93ZAVKG2HC4CC7`, TES, and hap.py with F1 0 on the synthetic slice. Nextflow and `./run --macro` were not part of that run. `results/RUN_MANIFEST.json` is written locally and is not committed.
 
 The same file pins ga4gh-infra for `./run --with-infra`. That pin is a separate line. It is not the Ferrum pin.
