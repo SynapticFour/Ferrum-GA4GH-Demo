@@ -43,6 +43,20 @@ Track important architectural and operational decisions here.
 
 ---
 
+### 2026-12-10 - Pin Ferrum v0.3.24; ga4gh-infra v0.2.15
+
+- **Context:** Ferrum v0.3.24 (`4c5a20d`) is tag v0.3.24 and main on 10 December 2026.
+  Ferrum v0.3.24 `VERSIONS.lock` names ga4gh-infra-v0.2.14. That tag published no
+  images: the access decision service Dockerfile did not copy `docs/ads/openapi.yaml`.
+- **Decision:** Pin `Ferrum-git` to `4c5a20d` and `GA4GH-INFRA-git` to `e228e83`
+  (tag ga4gh-infra-v0.2.15), the tag whose Dockerfiles copy that file and whose
+  images the public demo runs.
+- **Consequences:** No new run is recorded. No result in this repository is
+  evidence for v0.3.24 until `./run` writes `results/RUN_MANIFEST.json`. Website
+  claim WEB-VERSION-001 moves after that run.
+
+---
+
 ### 2026-12-09 - Pin Ferrum v0.3.23; explicit encrypt flag on every ingest
 
 - **Context:** The pin stayed on v0.3.2 from v0.3.3 to v0.3.22 (RELEASING.md asks

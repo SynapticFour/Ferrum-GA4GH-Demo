@@ -7,12 +7,16 @@
 # Deprecated alias (typo in early docs): FERUM_SRC
 
 # Required unless FERRUM_GA4GH_ALLOW_UNPINNED=1. Empty pin = demo refuses to clone.
-# Ferrum v0.3.23 tag (commit, not the annotated tag object). Stock pin — no overlay.
-Ferrum-git=5b0156d39afa4e5f5432348530b3442976d61f5a
+# Ferrum v0.3.24 tag (commit, not the annotated tag object). Stock pin — no overlay.
+# 4c5a20d is tag v0.3.24 and main (2026-12-10).
+Ferrum-git=4c5a20d87bf5cb87e6ce8b18f19df2584a564351
 
 # Required for ./run --with-infra clone unless FERRUM_GA4GH_ALLOW_UNPINNED=1.
-# Matches Ferrum v0.3.23 VERSIONS.lock GA4GH_INFRA_SHA (tag ga4gh-infra-v0.2.13).
-GA4GH-INFRA-git=cb8068b9b18125de3f7594d38bfbda45b2c17c70
+# Ferrum v0.3.24 VERSIONS.lock names ga4gh-infra-v0.2.14 (5c68184). That tag
+# published no images: the access decision service Dockerfile did not copy
+# docs/ads/openapi.yaml. This pin is ga4gh-infra-v0.2.15 (e228e83), the tag
+# whose Dockerfiles copy that file and whose images the public demo runs.
+GA4GH-INFRA-git=e228e83a6458e6a24945305190f5cfae821c6beb
 
 # Executor images (compose / WDL / Nextflow)
 Cromwell-image=broadinstitute/cromwell:93-0232cbd

@@ -15,6 +15,6 @@ The numbers in the README table and in [benchmark.md](benchmark.md) are pipeline
 
 ## Pin
 
-[PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt) sets `Ferrum-git` to `5b0156d39afa4e5f5432348530b3442976d61f5a`, which is Ferrum tag v0.3.23. That pin is deliberate. Registry: WEB-VERSION-001. It is the demo pin. It was the newest Ferrum tag when the pin moved (9 December 2026); later tags and the default branch are not covered until the pin moves again. It is not "current Ferrum is v0.3.23".
+[PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt) sets `Ferrum-git` to `4c5a20d87bf5cb87e6ce8b18f19df2584a564351`, which is tag v0.3.24 and main on 10 December 2026. `./run --with-infra` clones ga4gh-infra `e228e83a6458e6a24945305190f5cfae821c6beb` (tag ga4gh-infra-v0.2.15). Ferrum VERSIONS.lock still names ga4gh-infra-v0.2.14, which published no images. Registry: WEB-VERSION-001. That claim moves after a recorded `./run` of this pin. No result in this repository is evidence for v0.3.24 until `./run` writes `results/RUN_MANIFEST.json`. The README table is an earlier pipeline smoke, not a run of v0.3.24.
 
 The same file pins ga4gh-infra for `./run --with-infra`. That pin is a separate line. It is not the Ferrum pin.
