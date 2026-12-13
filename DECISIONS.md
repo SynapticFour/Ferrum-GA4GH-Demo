@@ -43,6 +43,17 @@ Track important architectural and operational decisions here.
 
 ---
 
+### 2026-12-13 - Pin Ferrum v0.3.25 (suite 2026.12)
+
+- **Context:** Suite 2026.12 joins Ferrum v0.3.25, ga4gh-infra-v0.2.15, HelixTest v0.1.8
+  and Solum v0.1.3. Ferrum v0.3.25 names ga4gh-infra-v0.2.15 itself, so the demo pin
+  and Ferrum's own pin agree again.
+- **Decision:** Pin `Ferrum-git` to the v0.3.25 commit. `GA4GH-INFRA-git` stays `e228e83`.
+- **Consequences:** No new run is recorded. The README table is the v0.3.24 run
+  (`01M9G2NAPARQ93ZAVKG2HC4CC7`). The runs still to do are listed in #16.
+
+---
+
 ### 2026-12-10 - Pin Ferrum v0.3.24; ga4gh-infra v0.2.15
 
 - **Context:** Ferrum v0.3.24 (`4c5a20d`) is tag v0.3.24 and main on 10 December 2026.
