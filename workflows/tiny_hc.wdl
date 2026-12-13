@@ -69,10 +69,10 @@ task HaplotypeCaller {
   }
 
   runtime {
-    # Tag only. Cromwell 93 with Ferrum's `hash-lookup { method = "local" }`
-    # looks up `broadinstitute/gatk@sha256:…` (no tag) and then cannot coerce
-    # `name:tag@sha256` to a docker image string (issue #16). `./run` still
-    # pulls the digest in PINNED_VERSIONS.txt and tags it as 4.4.0.0.
+    # Tag only. Cromwell 93 cannot coerce `name:tag@sha256` to a docker image
+    # string (issue #16). Ferrum >= v0.3.24 also turns Cromwell's docker
+    # hash lookup off. `./run` pulls the digest in PINNED_VERSIONS.txt and
+    # tags it as 4.4.0.0; tests/test_workflow_image_refs.py keeps them in step.
     docker: "broadinstitute/gatk:4.4.0.0"
     memory: "4 GB"
     cpu: 2
