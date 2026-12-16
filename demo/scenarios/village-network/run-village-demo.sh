@@ -43,24 +43,27 @@ python3 "$ROOT/demo/lib/africa_scenarios.py" \
 python3 "$ROOT/demo/lib/africa_scenarios.py" \
   --gateway "$GATEWAY_B" --scenario ont_ingestion --organism Mycobacterium_tuberculosis
 
-RESULT=$(curl -fsS "$GATEWAY_A/ga4gh/beacon/v2/g_variants?federate=true" || echo '{}')
+# Federated Beacon query is Ferrum API (ADR-042); results per peer are in info.federation.
+FED_URL="$GATEWAY_A/api/v1/beacon/federated/g_variants?referenceName=1&start=1"
+RESULT=$(curl -fsS "$FED_URL" || echo '{}')
 python3 - "$RESULT" <<'PY'
 import json, sys
 d = json.loads(sys.argv[1] or "{}")
-peers = (d.get("meta") or {}).get("federation", {}).get("peers_queried") or []
-count = (d.get("responseSummary") or {}).get("numTotalResults", 0)
-print(f"Federated query: results={count} peers_queried={peers}")
+fed = (d.get("info") or {}).get("federation") or {}
+peers = [p.get("peer") for p in fed.get("peerResults") or []]
+summary = d.get("responseSummary") or {}
+print(f"Federated query: exists={summary.get('exists')} peers={peers} warnings={fed.get('warnings') or []}")
 if not peers:
-    print("No federation.peers_queried in response — stock Ferrum ignores FERRUM_FEDERATION__* until implemented.")
+    print("No info.federation.peerResults: peer results are listed only with aggregate strategy local_first.")
 PY
 
 echo "Taking Nouna container down (process stop, not a WAN outage)..."
 docker compose -f "$COMPOSE_FILE" stop ferrum-nouna
-RESULT2=$(curl -fsS "$GATEWAY_A/ga4gh/beacon/v2/g_variants?federate=true" || echo '{}')
+RESULT2=$(curl -fsS "$FED_URL" || echo '{}')
 python3 - "$RESULT2" <<'PY'
 import json, sys
 d = json.loads(sys.argv[1] or "{}")
-warnings = (d.get("meta") or {}).get("warnings") or []
+warnings = ((d.get("info") or {}).get("federation") or {}).get("warnings") or []
 print(f"After Nouna stop: warnings={warnings}")
 PY
 

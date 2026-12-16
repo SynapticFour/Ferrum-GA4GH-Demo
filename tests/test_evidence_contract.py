@@ -45,8 +45,18 @@ class TestEvidenceContract(unittest.TestCase):
     def test_pathogen_filter_not_implied_by_empty_info(self):
         self.assertFalse(beacon_has_pathogen_filter_terms({}))
         self.assertFalse(beacon_has_pathogen_filter_terms({"id": "org.example.beacon"}))
-        self.assertTrue(
+        self.assertFalse(
             beacon_has_pathogen_filter_terms({"filteringTerms": [{"id": "PathoGenFilter"}]})
+        )
+        self.assertTrue(
+            beacon_has_pathogen_filter_terms(
+                {"response": {"filteringTerms": [{"id": "amrGene", "type": "alphanumeric"}]}}
+            )
+        )
+        self.assertTrue(
+            beacon_has_pathogen_filter_terms(
+                {"response": {"filteringTerms": [{"id": "NCBITaxon:666", "type": "ontologyTerm"}]}}
+            )
         )
 
 
