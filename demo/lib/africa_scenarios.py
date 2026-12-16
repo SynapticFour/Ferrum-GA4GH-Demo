@@ -416,7 +416,7 @@ def _village_ont_ingestion(gateway: str, organism: str) -> None:
     tmp.close()
     path = Path(tmp.name)
     try:
-        url = f"{gateway.rstrip('/')}/ga4gh/drs/v1/ingest/file"
+        url = f"{gateway.rstrip('/')}/api/v1/drs/ingest/file"
         cmd = [
             "curl", "-fsS",
             "-F", f"file=@{path}",

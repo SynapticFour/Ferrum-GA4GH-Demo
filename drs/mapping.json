@@ -5,32 +5,32 @@
     "input_bam": {
       "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAK2K44X5KK6MT2HTTK5",
       "object_id": "01M9G2NAK2K44X5KK6MT2HTTK5",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAK2K44X5KK6MT2HTTK5/stream"
+      "stream_url": "http://ferrum-gateway:8080/api/v1/drs/objects/01M9G2NAK2K44X5KK6MT2HTTK5/stream"
     },
     "input_bam_index": {
       "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAKP6EGECCPT1FRH68KX",
       "object_id": "01M9G2NAKP6EGECCPT1FRH68KX",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAKP6EGECCPT1FRH68KX/stream"
+      "stream_url": "http://ferrum-gateway:8080/api/v1/drs/objects/01M9G2NAKP6EGECCPT1FRH68KX/stream"
     },
     "ref_fasta": {
       "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAKYWXXW27FQSS8PG010",
       "object_id": "01M9G2NAKYWXXW27FQSS8PG010",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAKYWXXW27FQSS8PG010/stream"
+      "stream_url": "http://ferrum-gateway:8080/api/v1/drs/objects/01M9G2NAKYWXXW27FQSS8PG010/stream"
     },
     "ref_fasta_index": {
       "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAM7TJM7X9B50KREFGCH",
       "object_id": "01M9G2NAM7TJM7X9B50KREFGCH",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAM7TJM7X9B50KREFGCH/stream"
+      "stream_url": "http://ferrum-gateway:8080/api/v1/drs/objects/01M9G2NAM7TJM7X9B50KREFGCH/stream"
     },
     "truth_vcf": {
       "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAMF2VVBGSA2GVATV6GP",
       "object_id": "01M9G2NAMF2VVBGSA2GVATV6GP",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAMF2VVBGSA2GVATV6GP/stream"
+      "stream_url": "http://ferrum-gateway:8080/api/v1/drs/objects/01M9G2NAMF2VVBGSA2GVATV6GP/stream"
     },
     "truth_vcf_index": {
       "drs_uri": "drs://ferrum-gateway:8080/01M9G2NAMQ1EWGEE9C8CD27FDB",
       "object_id": "01M9G2NAMQ1EWGEE9C8CD27FDB",
-      "stream_url": "http://ferrum-gateway:8080/ga4gh/drs/v1/objects/01M9G2NAMQ1EWGEE9C8CD27FDB/stream"
+      "stream_url": "http://ferrum-gateway:8080/api/v1/drs/objects/01M9G2NAMQ1EWGEE9C8CD27FDB/stream"
     }
   }
 }

@@ -73,7 +73,7 @@ def bench_mode(
     repeat: int,
     max_bytes: int,
 ) -> dict[str, Any]:
-    url = f"{base}/ga4gh/drs/v1/objects/{object_id}/stream"
+    url = f"{base}/api/v1/drs/objects/{object_id}/stream"
     times: list[float] = []
     nbytes_list: list[int] = []
     stream_path: str | None = None
@@ -144,7 +144,7 @@ def main() -> None:
     repeat = max(1, args.repeat)
 
     out: dict[str, Any] = {
-        "drs_stream_url": f"{base}/ga4gh/drs/v1/objects/{args.object_id}/stream",
+        "drs_stream_url": f"{base}/api/v1/drs/objects/{args.object_id}/stream",
         "object_id": args.object_id,
         "repeat_n": repeat,
         "max_bytes": args.max_bytes,
@@ -194,7 +194,7 @@ def main() -> None:
             # plaintext object the header is ignored. Use the encrypted object
             # when there is one.
             hdr_object = args.encrypted_object_id or args.object_id
-            url = f"{base}/ga4gh/drs/v1/objects/{hdr_object}/stream"
+            url = f"{base}/api/v1/drs/objects/{hdr_object}/stream"
             hdr = {"X-Crypt4GH-Public-Key": key}
             crypt_times: list[float] = []
             crypt_bytes: list[int] = []

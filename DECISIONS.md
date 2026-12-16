@@ -43,6 +43,20 @@ Track important architectural and operational decisions here.
 
 ---
 
+### 2026-12-16 - Pin Ferrum v0.4.1; DRS calls on /api/v1/drs
+
+- **Context:** Ferrum v0.4.1 (`dfadea3`, tag of 15 December 2026) keeps only GA4GH
+  specification paths under `/ga4gh/...` (ADR-042). Ingest and byte stream are Ferrum
+  API under `/api/v1/drs`; the old paths still answer in v0.4.x with Deprecation and
+  Sunset (15 January 2027) and are removed in the next release (Ferrum G7).
+- **Decision:** Pin `Ferrum-git` to v0.4.1 and `GA4GH-INFRA-git` to ga4gh-infra-v0.2.16
+  (`cd0d064`), the tag Ferrum v0.4.1 names. Ingest and stream calls, and the stream URLs
+  written into workflow inputs, use `/api/v1/drs`.
+- **Consequences:** The demo keeps working when the aliases go. Runs recorded under
+  `docs/paper/` stay as they were. No new run is recorded; #16 still lists the runs.
+
+---
+
 ### 2026-12-13 - Pin Ferrum v0.3.25 (suite 2026.12)
 
 - **Context:** Suite 2026.12 joins Ferrum v0.3.25, ga4gh-infra-v0.2.15, HelixTest v0.1.8

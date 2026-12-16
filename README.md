@@ -4,7 +4,7 @@ This demonstration runs a tagged Ferrum on a laptop so a person can see file ing
 
 For someone who wants to watch DRS, WES, and TES on a laptop, and for someone judging what that run is evidence of.
 
-**Status: No public status is recorded** for this demonstration. It follows [Ferrum](https://github.com/SynapticFour/Ferrum) at pin **v0.3.25**, commit `4b0f9cdf5c654387f01bb4e5d1f9e42a3a5e9855` in [PINNED_VERSIONS.txt](PINNED_VERSIONS.txt), which is tag v0.3.25 (suite 2026.12, 13 December 2026). `./run --with-infra` clones ga4gh-infra `e228e83a6458e6a24945305190f5cfae821c6beb` (tag ga4gh-infra-v0.2.15). Ferrum VERSIONS.lock still names ga4gh-infra-v0.2.14, which published no images. Registry: WEB-VERSION-001. The table below is the 10 December 2026 default `./run` (WDL/Cromwell) of this pin. Nextflow and `./run --macro` were not part of that run.
+**Status: No public status is recorded** for this demonstration. It follows [Ferrum](https://github.com/SynapticFour/Ferrum) at pin **v0.4.1**, commit `dfadea3536f58aabbded2d23b3940e0aced3ec36` in [PINNED_VERSIONS.txt](PINNED_VERSIONS.txt), which is tag v0.4.1 (15 December 2026). `./run --with-infra` clones ga4gh-infra `cd0d06419040ead5420737b6c7b9ed07d261796c` (tag ga4gh-infra-v0.2.16), the tag Ferrum v0.4.1 VERSIONS.lock names. Registry: WEB-VERSION-001. The table below is the 10 December 2026 default `./run` (WDL/Cromwell) of the earlier v0.3.24 pin. Nextflow and `./run --macro` were not part of that run.
 
 ## What a run shows
 
@@ -61,7 +61,7 @@ make up
 
 This table is a **pipeline smoke**: the stack ingested via DRS, ran WES→TES, and invoked hap.py on a tiny synthetic slice. It is not a GIAB publication scoreboard. hap.py Precision/Recall/F1 for a blind caller on `22:1700-2300` are often **0** (GATK may emit no variants) — that is expected, not a Ferrum failure. Cite `results/RUN_MANIFEST.json` and [docs/benchmark.md](docs/benchmark.md), not this table, if you need the numeric hap.py cells. Previous F1=1.0 rows with `--alleles` truth remain withdrawn (`docs/paper/20260322T1331Z/WITHDRAWN.json`).
 
-The run in this table used Ferrum v0.3.24. No run is recorded yet for the v0.3.25 pin; Ferrum-GA4GH-Demo#16 lists the runs still to do.
+The run in this table used Ferrum v0.3.24. No run is recorded yet for the v0.4.1 pin; Ferrum-GA4GH-Demo#16 lists the runs still to do.
 
 <!-- GA4GH_BENCHMARK_TABLE_START -->
 | Metric | Value |

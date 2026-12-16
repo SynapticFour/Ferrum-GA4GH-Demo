@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Ferrum pin v0.4.1**, ga4gh-infra v0.2.16 (the tag Ferrum v0.4.1 `VERSIONS.lock` names). DRS ingest and byte stream use Ferrum's API paths `/api/v1/drs/ingest/file` and `/api/v1/drs/objects/{id}/stream` (Ferrum ADR-042); the old places under `/ga4gh/drs/v1` are deprecated in v0.4.x and go away in Ferrum's next release. The stream URL in generated WDL/Nextflow inputs follows. Recorded runs under `docs/paper/` keep the URLs they used. No new `./run` recorded.
 - **Ferrum pin v0.3.25** (suite 2026.12): crypt4gh from SynapticFour/crypt4gh-rs, ga4gh-infra v0.2.15 in Ferrum's own `VERSIONS.lock`. No new `./run` recorded; the README table is the v0.3.24 run.
 - **Ferrum pin v0.3.24**, ga4gh-infra v0.2.15. No new `./run` recorded.
 - **GATK image tag for Cromwell** — `docker pull repo:tag@sha256:…` leaves the image untagged; Cromwell's local hash lookup matches repository and tag and then fails the call (`No coercion defined from … Containers to 'String?'`, EXECUTOR_ERROR). The pre-pull now tags `repo@digest` as `repo:tag`.

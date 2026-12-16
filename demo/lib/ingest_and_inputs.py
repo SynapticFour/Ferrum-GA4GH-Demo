@@ -13,7 +13,7 @@ from pathlib import Path
 def post_multipart_curl(
     gateway: str, path: Path, name: str, *, encrypt: bool = False
 ) -> str:
-    url = f"{gateway.rstrip('/')}/ga4gh/drs/v1/ingest/file"
+    url = f"{gateway.rstrip('/')}/api/v1/drs/ingest/file"
     cmd = [
         "curl",
         "-fsS",
@@ -32,7 +32,7 @@ def post_multipart_curl(
 
 def drs_stream_http_url(_gateway: str, object_id: str) -> str:
     """Plain GET returns bytes (not /access JSON). WDL symlinks localized files to *.fa / *.bam."""
-    return f"http://ferrum-gateway:8080/ga4gh/drs/v1/objects/{object_id}/stream"
+    return f"http://ferrum-gateway:8080/api/v1/drs/objects/{object_id}/stream"
 
 
 def main() -> None:
