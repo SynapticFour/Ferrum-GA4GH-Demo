@@ -38,12 +38,23 @@ def residency_ok(chain_valid: Any) -> bool:
     return chain_valid is True
 
 
-def beacon_has_pathogen_filter_terms(info: dict) -> bool:
-    terms = info.get("filteringTerms") or []
+PATHOGEN_FILTER_IDS = {"organism", "amrgene", "serotype", "qscore"}
+
+
+def beacon_has_pathogen_filter_terms(doc: dict) -> bool:
+    """True if a Beacon v2 ``/filtering_terms`` answer lists pathogen filters.
+
+    Ferrum >= v0.4.0 lists alphanumeric ``organism``/``amrGene``/``serotype``/``qScore``
+    terms and ``NCBITaxon:<id>`` ontology terms there (ADR-042). The v0.3.x
+    ``PathoGenFilter`` id is gone and no longer counts.
+    """
+    terms = (doc.get("response") or {}).get("filteringTerms") or doc.get("filteringTerms") or []
     if isinstance(terms, dict):
         terms = terms.get("filteringTerms") or []
-    return any(
-        (t.get("id") or "").lower() == "pathogenfilter"
-        for t in terms
-        if isinstance(t, dict)
-    )
+    for t in terms:
+        if not isinstance(t, dict):
+            continue
+        tid = (t.get("id") or "").strip().lower()
+        if tid in PATHOGEN_FILTER_IDS or tid.startswith("ncbitaxon:"):
+            return True
+    return False

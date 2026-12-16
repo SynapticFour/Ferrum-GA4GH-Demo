@@ -29,6 +29,25 @@ from africa_feature_detect import AfricaFeatureSet, detect
 from evidence_contract import beacon_has_pathogen_filter_terms, residency_ok, scenario_summary
 
 
+
+def _beacon_organism_query(gateway: str, organism: str) -> dict:
+    """Beacon v2 POST with an alphanumeric ``organism`` filter (Ferrum >= v0.4.0)."""
+    body = json.dumps({
+        "meta": {"apiVersion": "v2.0.0"},
+        "query": {
+            "filters": [{"id": "organism", "operator": "=", "value": organism}],
+            "requestedGranularity": "boolean",
+        },
+    }).encode()
+    req = urllib.request.Request(
+        f"{gateway}/ga4gh/beacon/v2/g_variants",
+        data=body,
+        method="POST",
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read())
+
 def scenario_offline_mode(gateway: str, root: Path, fs: AfricaFeatureSet) -> dict:
     if not fs.offline_mode:
         return {"skipped": True, "reason": "offline_mode not detected (Ferrum using PostgreSQL)"}
@@ -113,14 +132,8 @@ def scenario_ont_ingestion(gateway: str, root: Path, fs: AfricaFeatureSet) -> di
 
         beacon_result = None
         if fs.multi_pathogen_beacon:
-            beacon_url = (
-                f"{gateway}/ga4gh/beacon/v2/g_variants"
-                f"?filters=organism%3DPlasmodium_falciparum"
-            )
             try:
-                req2 = urllib.request.Request(beacon_url)
-                with urllib.request.urlopen(req2, timeout=10) as resp2:
-                    beacon_result = json.loads(resp2.read())
+                beacon_result = _beacon_organism_query(gateway, "Plasmodium_falciparum")
             except Exception as be:
                 beacon_result = {"error": str(be)}
 
@@ -144,14 +157,14 @@ def scenario_multi_pathogen_beacon(gateway: str, root: Path, fs: AfricaFeatureSe
         return {"skipped": True, "reason": "multi_pathogen_beacon filtering_terms not available"}
 
     try:
-        req = urllib.request.Request(f"{gateway}/ga4gh/beacon/v2/info")
+        req = urllib.request.Request(f"{gateway}/ga4gh/beacon/v2/filtering_terms")
         with urllib.request.urlopen(req, timeout=10) as resp:
             info = json.loads(resp.read())
 
         if not beacon_has_pathogen_filter_terms(info):
             return {
                 "skipped": True,
-                "reason": "Beacon /info has no PathoGenFilter filteringTerms",
+                "reason": "Beacon /filtering_terms lists no pathogen filters",
             }
 
         req2 = urllib.request.Request(f"{gateway}/ga4gh/beacon/v2/g_variants?limit=1")
@@ -161,14 +174,9 @@ def scenario_multi_pathogen_beacon(gateway: str, root: Path, fs: AfricaFeatureSe
         schema_present = "$schema" in human_result.get("meta", {}) or \
                          "$schema" in human_result
 
-        req3 = urllib.request.Request(
-            f"{gateway}/ga4gh/beacon/v2/g_variants"
-            f"?filters=organism%3DHomo_sapiens&limit=1"
-        )
-        with urllib.request.urlopen(req3, timeout=10) as resp3:
-            human_filtered = json.loads(resp3.read())
+        human_filtered = _beacon_organism_query(gateway, "Homo_sapiens")
 
-        terms = info.get("filteringTerms") or []
+        terms = (info.get("response") or {}).get("filteringTerms") or info.get("filteringTerms") or []
         if isinstance(terms, dict):
             terms = terms.get("filteringTerms") or []
 

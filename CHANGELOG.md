@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Africa scenarios use Beacon spec forms (ready for Ferrum v0.5.0 / G7).** Pathogen support is detected from `GET /ga4gh/beacon/v2/filtering_terms` (alphanumeric `organism`/`amrGene`/`serotype`/`qScore` or `NCBITaxon:` terms; the v0.3.x `PathoGenFilter` id no longer counts). Organism queries POST a Beacon `organism` filter (the old GET `filters=organism=…` matched nothing since Ferrum v0.4.0). The federated Beacon is detected and queried at `GET /api/v1/beacon/federated/g_variants`; the village-network script reads peers and warnings from `info.federation`.
 - **Ferrum pin v0.4.1**, ga4gh-infra v0.2.16 (the tag Ferrum v0.4.1 `VERSIONS.lock` names). DRS ingest and byte stream use Ferrum's API paths `/api/v1/drs/ingest/file` and `/api/v1/drs/objects/{id}/stream` (Ferrum ADR-042); the old places under `/ga4gh/drs/v1` are deprecated in v0.4.x and go away in Ferrum's next release. The stream URL in generated WDL/Nextflow inputs follows. Recorded runs under `docs/paper/` keep the URLs they used. No new `./run` recorded.
 - **Ferrum pin v0.3.25** (suite 2026.12): crypt4gh from SynapticFour/crypt4gh-rs, ga4gh-infra v0.2.15 in Ferrum's own `VERSIONS.lock`. No new `./run` recorded; the README table is the v0.3.24 run.
 - **Ferrum pin v0.3.24**, ga4gh-infra v0.2.15. No new `./run` recorded.

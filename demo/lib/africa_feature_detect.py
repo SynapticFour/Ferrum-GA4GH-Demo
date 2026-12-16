@@ -6,7 +6,7 @@ consume to decide what to run.
 
 A feature is available only when the probe shows the *capability*, not merely
 that a generic GA4GH route returned HTTP 200 (e.g. Beacon /info exists on
-stock Ferrum and must not imply PathoGenFilter).
+stock Ferrum and must not imply pathogen filters).
 """
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ from evidence_contract import beacon_has_pathogen_filter_terms
 class AfricaFeatureSet:
     offline_mode: bool = False          # health.db == sqlite
     ont_ingestion: bool = False         # POST /api/v1/ingest/ont endpoint exists
-    multi_pathogen_beacon: bool = False # Beacon /info lists PathoGenFilter
+    multi_pathogen_beacon: bool = False # Beacon /filtering_terms lists pathogen filters
     outbreak_mode: bool = False         # POST /api/v1/outbreak/activate exists
-    federated_beacon: bool = False      # federate=true response includes meta.federation
+    federated_beacon: bool = False      # GET /api/v1/beacon/federated/g_variants answers
     bandwidth_adaptive: bool = False    # DRS service-info supported_features
     power_monitor: bool = False         # GET /api/v1/health/power endpoint exists
     residency_audit: bool = False       # GET /api/v1/audit/residency endpoint exists
@@ -99,15 +99,14 @@ def detect(gateway: str) -> AfricaFeatureSet:
 
     fs.ont_ingestion = _probe_route_exists(gateway, "/api/v1/ingest/ont", "POST")
 
-    info = _json_get(gateway, "/ga4gh/beacon/v2/info")
-    fs.multi_pathogen_beacon = bool(info) and beacon_has_pathogen_filter_terms(info)
+    terms = _json_get(gateway, "/ga4gh/beacon/v2/filtering_terms")
+    fs.multi_pathogen_beacon = bool(terms) and beacon_has_pathogen_filter_terms(terms)
 
     fs.outbreak_mode = _probe_route_exists(gateway, "/api/v1/outbreak/activate", "POST")
 
-    fed = _json_get(gateway, "/ga4gh/beacon/v2/g_variants?federate=true&limit=0")
-    fs.federated_beacon = isinstance(fed, dict) and isinstance(
-        (fed.get("meta") or {}).get("federation"), dict
-    )
+    # Ferrum API since v0.4.0 (ADR-042); `federate=true` on the Beacon path is gone in v0.5.0.
+    fed = _json_get(gateway, "/api/v1/beacon/federated/g_variants?referenceName=1&start=1")
+    fs.federated_beacon = isinstance(fed, dict) and isinstance(fed.get("responseSummary"), dict)
 
     drs_info = _json_get(gateway, "/ga4gh/drs/v1/service-info")
     if isinstance(drs_info, dict):

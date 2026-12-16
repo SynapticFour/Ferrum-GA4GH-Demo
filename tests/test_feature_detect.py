@@ -34,10 +34,10 @@ class TestFeatureDetect(unittest.TestCase):
             url = getattr(req, "full_url", None) or req.get_full_url()
             if url.endswith("/health"):
                 return _Resp({"db": "postgres"})
-            if url.endswith("/ga4gh/beacon/v2/info"):
-                return _Resp({"id": "org.example.beacon", "filteringTerms": []})
-            if "federate=true" in url:
-                return _Resp({"meta": {}, "responseSummary": {"numTotalResults": 0}})
+            if url.endswith("/ga4gh/beacon/v2/filtering_terms"):
+                return _Resp({"meta": {}, "response": {"filteringTerms": []}})
+            if "/api/v1/beacon/federated/" in url:
+                raise ConnectionRefusedError()
             if url.endswith("/ga4gh/drs/v1/service-info"):
                 return _Resp({"id": "drs"})
             raise ConnectionRefusedError()
