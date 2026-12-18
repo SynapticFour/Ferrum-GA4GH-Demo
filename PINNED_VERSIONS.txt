@@ -12,9 +12,10 @@
 Ferrum-git=d82e0da6a1945689c5d53dabfe53a49d1f2e42b1
 
 # Required for ./run --with-infra clone unless FERRUM_GA4GH_ALLOW_UNPINNED=1.
-# ga4gh-infra-v0.2.16 (cd0d064), the tag Ferrum v0.5.1 VERSIONS.lock names (as v0.4.1).
+# ga4gh-infra-v0.2.17 (d7aebc9), the tag Ferrum main VERSIONS.lock names. Security release:
+# published secrets and signing keys are refused; ./run generates keys (make prepare-secrets).
 # 0.2.14 published no images (its Dockerfiles did not copy docs/ads/openapi.yaml).
-GA4GH-INFRA-git=cd0d06419040ead5420737b6c7b9ed07d261796c
+GA4GH-INFRA-git=d7aebc948a58e5945274755033d7649b90803188
 
 # Executor images (compose / WDL / Nextflow)
 Cromwell-image=broadinstitute/cromwell:93-0232cbd

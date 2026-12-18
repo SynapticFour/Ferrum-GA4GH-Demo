@@ -193,6 +193,10 @@ if [[ "${FERRUM_GA4GH_WITH_INFRA:-0}" == "1" ]]; then
     fi
   fi
   export GA4GH_INFRA_SRC
+  # The compose files mount $GA4GH_INFRA_SRC/docker/secrets. ga4gh-infra commits no keys
+  # there, and from 0.2.17 refuses the keys it once published; generate local ones.
+  echo "[demo] ensuring ga4gh-infra signing keys (make prepare-secrets)..."
+  make -C "$GA4GH_INFRA_SRC" prepare-secrets
   if [[ -x "$GA4GH_INFRA_SRC/scripts/prepare-docker-vendor.sh" ]]; then
     echo "[demo] ensuring ga4gh-infra docker/vendor (Dockerfiles COPY it)..."
     bash "$GA4GH_INFRA_SRC/scripts/prepare-docker-vendor.sh"
