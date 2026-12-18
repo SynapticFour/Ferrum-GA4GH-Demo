@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Pin: Ferrum v0.5.1** (`d82e0da6`) in `PINNED_VERSIONS.txt` and the docs. v0.5.1 filters the DRS object list by access rules, requires read access for `PUT`/`DELETE`, and fixes the built-in RS256/ES256 Passport check. ga4gh-infra stays at v0.2.16.
+
 ### Changed
 
 - **Ferrum pin v0.5.0** (`32515ba`). v0.5.0 removes the deprecated `/ga4gh` aliases of Ferrum-only endpoints and the Beacon v0.4.x legacy forms (G7); this demo already uses `/api/v1/drs`, Beacon filters and `/api/v1/beacon/federated/...`. ga4gh-infra stays v0.2.16. No new `./run` recorded.
