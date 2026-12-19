@@ -4,7 +4,7 @@ This demonstration runs a tagged Ferrum on a laptop so a person can see file ing
 
 For someone who wants to watch DRS, WES, and TES on a laptop, and for someone judging what that run is evidence of.
 
-**Status: No public status is recorded** for this demonstration. It follows [Ferrum](https://github.com/SynapticFour/Ferrum) at pin **v0.5.4**, commit `7b3ff918511d5561a24f55ff6477a1e07955f1aa` in [PINNED_VERSIONS.txt](PINNED_VERSIONS.txt), which is tag v0.5.3 (18 December 2026). `./run --with-infra` clones ga4gh-infra `d7aebc948a58e5945274755033d7649b90803188` (tag ga4gh-infra-v0.2.17), the tag Ferrum v0.5.4 VERSIONS.lock names. Registry: WEB-VERSION-001. The table below is the 10 December 2026 default `./run` (WDL/Cromwell) of the earlier v0.3.24 pin. Nextflow and `./run --macro` were not part of that run.
+**Status: No public status is recorded** for this demonstration. It follows [Ferrum](https://github.com/SynapticFour/Ferrum) at pin **v0.5.4**, commit `7b3ff918511d5561a24f55ff6477a1e07955f1aa` in [PINNED_VERSIONS.txt](PINNED_VERSIONS.txt), which is tag v0.5.4 (19 December 2026). `./run --with-infra` clones ga4gh-infra `d7aebc948a58e5945274755033d7649b90803188` (tag ga4gh-infra-v0.2.17), the tag Ferrum v0.5.4 VERSIONS.lock names. Registry: WEB-VERSION-001. The table below is the 10 December 2026 default `./run` (WDL/Cromwell) of the earlier v0.3.24 pin. Nextflow and `./run --macro` were not part of that run.
 
 ## What a run shows
 
