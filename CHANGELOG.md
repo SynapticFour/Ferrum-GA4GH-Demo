@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Pin Ferrum v0.5.6 (`6d32cd11`).
+
 - **Pin: Ferrum v0.5.1** (`d82e0da6`) in `PINNED_VERSIONS.txt` and the docs. v0.5.1 filters the DRS object list by access rules, requires read access for `PUT`/`DELETE`, and fixes the built-in RS256/ES256 Passport check. ga4gh-infra stays at v0.2.16.
 
 ### Changed
