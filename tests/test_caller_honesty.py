@@ -46,7 +46,7 @@ class TestCallerHonesty(unittest.TestCase):
         self.assertNotIn("rsync -a", run_sh)
         self.assertFalse((ROOT / "vendor/ferrum-overlay").exists())
         pin = (ROOT / "PINNED_VERSIONS.txt").read_text(encoding="utf-8")
-        self.assertIn("f3ea9380f3d1d15f833e84025fa37d753ff0406b", pin)  # v0.5.8
+        self.assertIn("bfc22c3ca682c5e0b9f937264e27fe8fee1df42d", pin)  # v0.5.9
 
 
 if __name__ == "__main__":
