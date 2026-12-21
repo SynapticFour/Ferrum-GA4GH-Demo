@@ -12,7 +12,7 @@ A green `./run` is pipeline smoke on the pinned tag. It is not a GIAB publicatio
 
 ## Pin
 
-The `./run` pin is Ferrum **v0.5.8**, commit `f3ea9380f3d1d15f833e84025fa37d753ff0406b`, in [PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt). That commit is tag v0.5.8 (21 December 2026). `./run --with-infra` clones ga4gh-infra `d7aebc948a58e5945274755033d7649b90803188` (tag ga4gh-infra-v0.2.17), the tag Ferrum v0.5.8 VERSIONS.lock names. Registry: WEB-VERSION-001. The README table is the 10 December 2026 default `./run` (WDL/Cromwell) of the earlier v0.3.24 pin: DRS ingest, WES run `01M9G2NAPARQ93ZAVKG2HC4CC7`, TES, and hap.py with F1 0 on the synthetic slice. Nextflow and `./run --macro` were not part of that run. `results/RUN_MANIFEST.json` is written locally and is not committed.
+The `./run` pin is Ferrum **v0.5.9**, commit `bfc22c3ca682c5e0b9f937264e27fe8fee1df42d`, in [PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt). That commit is tag v0.5.9 (21 December 2026). `./run --with-infra` clones ga4gh-infra `d7aebc948a58e5945274755033d7649b90803188` (tag ga4gh-infra-v0.2.17), the tag Ferrum v0.5.9 VERSIONS.lock names. Registry: WEB-VERSION-001. The README table is the 10 December 2026 default `./run` (WDL/Cromwell) of the earlier v0.3.24 pin: DRS ingest, WES run `01M9G2NAPARQ93ZAVKG2HC4CC7`, TES, and hap.py with F1 0 on the synthetic slice. Nextflow and `./run --macro` were not part of that run. `results/RUN_MANIFEST.json` is written locally and is not committed.
 
 ## Security of the demo posture
 
