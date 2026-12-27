@@ -45,8 +45,16 @@ class TestCallerHonesty(unittest.TestCase):
         self.assertNotIn("vendor/ferrum-overlay", run_sh)
         self.assertNotIn("rsync -a", run_sh)
         self.assertFalse((ROOT / "vendor/ferrum-overlay").exists())
+        # The point of this line is that a stock pin names a Ferrum commit at all -- that
+        # the harness clones a pinned revision instead of an overlay. It used to name
+        # 6706c7b0 (v0.5.10) in full, so it had to be hand-edited on every Ferrum bump and
+        # was found by failing on the move to v0.5.17, seven releases later. A test of this
+        # harness should not carry a copy of someone else's release number.
         pin = (ROOT / "PINNED_VERSIONS.txt").read_text(encoding="utf-8")
-        self.assertIn("6706c7b04e7d8d67077adba9fb2e5b20b86fc185", pin)  # v0.5.10
+        ferrum = [l for l in pin.splitlines() if l.startswith("Ferrum-git=")]
+        self.assertEqual(len(ferrum), 1, "exactly one Ferrum-git pin")
+        sha = ferrum[0].split("=", 1)[1].strip()
+        self.assertRegex(sha, r"^[0-9a-f]{40}$", "a full commit sha, not a tag or a branch")
 
 
 if __name__ == "__main__":
