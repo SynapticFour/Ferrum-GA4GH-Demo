@@ -12,7 +12,7 @@ A green `./run` is pipeline smoke on the pinned tag. It is not a GIAB publicatio
 
 ## Pin
 
-The `./run` pin is Ferrum **v0.5.10**, commit `6706c7b04e7d8d67077adba9fb2e5b20b86fc185`, in [PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt). That commit is tag v0.5.10 (21 December 2026). `./run --with-infra` clones ga4gh-infra `d7aebc948a58e5945274755033d7649b90803188` (tag ga4gh-infra-v0.2.17), the tag Ferrum v0.5.10 VERSIONS.lock names. Registry: WEB-VERSION-001. The README table is the 10 December 2026 default `./run` (WDL/Cromwell) of the earlier v0.3.24 pin: DRS ingest, WES run `01M9G2NAPARQ93ZAVKG2HC4CC7`, TES, and hap.py with F1 0 on the synthetic slice. Nextflow and `./run --macro` were not part of that run. `results/RUN_MANIFEST.json` is written locally and is not committed.
+[PINNED_VERSIONS.txt](../PINNED_VERSIONS.txt) names the Ferrum release that `./run` builds, by tag and commit, and the ga4gh-infra commit that `./run --with-infra` clones. Registry: WEB-VERSION-001. The README table is the 10 December 2026 default `./run` (WDL/Cromwell) of the earlier v0.3.24 pin: DRS ingest, WES run `01M9G2NAPARQ93ZAVKG2HC4CC7`, TES, and hap.py with F1 0 on the synthetic slice. Nextflow and `./run --macro` were not part of that run. `results/RUN_MANIFEST.json` is written locally and is not committed.
 
 ## Security of the demo posture
 
