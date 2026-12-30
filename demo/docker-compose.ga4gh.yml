@@ -43,6 +43,8 @@ services:
       # nested `docker run -v` paths resolve on the Docker Desktop host (see TES-DOCKER-BACKEND.md).
       FERRUM_WES_TES_WORK_HOST_PREFIX: ${FERUM_WES_WORK_HOST:?set FERUM_WES_WORK_HOST to host abs path}
       FERRUM_WES_TES_WDL_BASH_LAUNCH: "1"
+      # Cromwell-image in PINNED_VERSIONS.txt. Ferrum v0.3.25 to v0.5.20 names one that starts no container.
+      FERRUM_WES_TES_IMAGE_WDL: broadinstitute/cromwell:91
       FERRUM_WES_TES_NEXTFLOW_FILE_LAUNCH: "1"
       FERRUM_TES_DOCKER_MOUNT_SOCKET: "1"
       FERRUM_TES_DOCKER_CLI_HOST_PATH: ${FERRUM_TES_DOCKER_CLI_HOST_PATH:?set by demo/run.sh — host path to static docker}

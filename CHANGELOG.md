@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **The WDL path of `./run` starts its containers again (#16).** With Ferrum v0.3.25 to v0.5.20 the default `./run` ended in `EXECUTOR_ERROR`: Ferrum turns Cromwell's hash lookup off, and Cromwell 93-0232cbd then never gets the image name. The demo now names Cromwell 91. The last recorded run is still the one on v0.3.24; no new `./run` is recorded with this change.
+
 - **Licence texts:** README, NOTICE and `docs/ECOSYSTEM.md` named Ferrum and Ferrum Lab Kit as BUSL-1.1. Both are Apache-2.0 (Ferrum since v0.3.11).
 
 - Pin Ferrum v0.5.7 (`9fde0000`).

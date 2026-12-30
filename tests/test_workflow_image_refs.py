@@ -62,6 +62,14 @@ class WorkflowImageRefs(unittest.TestCase):
         # prepull() must keep tagging digest pulls, or Cromwell finds no local tag.
         self.assertIn('docker tag "${repo_tag%:*}@${digest}" "$repo_tag"', run_sh)
 
+    def test_the_pinned_cromwell_is_the_one_that_runs(self) -> None:
+        """92 and 93-0232cbd start no container when the hash lookup is off, and Ferrum turns it off."""
+        pin = _pinned("Cromwell-image")
+        self.assertNotRegex(pin, r":(92|93-0232cbd)$")
+        self.assertIn(f"prepull {pin}\n", (ROOT / "demo" / "run.sh").read_text(encoding="utf-8"))
+        compose = (ROOT / "demo" / "docker-compose.ga4gh.yml").read_text(encoding="utf-8")
+        self.assertIn(f"FERRUM_WES_TES_IMAGE_WDL: {pin}\n", compose)
+
     def test_nextflow_uses_the_pinned_digest(self) -> None:
         nf = (ROOT / "workflows" / "tiny_hc.nf").read_text(encoding="utf-8")
         self.assertIn(f"container '{self.gatk_pin}'", nf)

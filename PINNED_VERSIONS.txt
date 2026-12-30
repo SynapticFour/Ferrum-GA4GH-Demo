@@ -18,7 +18,8 @@ Ferrum-git=65c57c8851758feca0b321e0dc5aef11af132cf8
 GA4GH-INFRA-git=b87aa8ae946713a4bab71671e09b844e83eab7ae
 
 # Executor images (compose / WDL / Nextflow)
-Cromwell-image=broadinstitute/cromwell:93-0232cbd
+# 91, not the 93-0232cbd that Ferrum names up to v0.5.20: with that one no WDL task starts (issue #16).
+Cromwell-image=broadinstitute/cromwell:91
 Nextflow-tag=24.10.3
 GATK-image=broadinstitute/gatk:4.4.0.0@sha256:044112d3d70603732d4a654ecaee33919cf9d45332d47268f5f1697b6ed558ed
 
