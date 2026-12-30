@@ -7,15 +7,15 @@
 # Deprecated alias (typo in early docs): FERUM_SRC
 
 # Required unless FERRUM_GA4GH_ALLOW_UNPINNED=1. Empty pin = demo refuses to clone.
-# Ferrum v0.5.17 tag (commit, not the annotated tag object). Stock pin — no overlay.
+# Ferrum v0.5.20 tag (commit, not the annotated tag object). Stock pin — no overlay.
 # Ferrum-only DRS calls (ingest, stream) use /api/v1/drs (Ferrum ADR-042).
-Ferrum-git=88019abe3268cd71f62c966c38119d22926fd583
+Ferrum-git=65c57c8851758feca0b321e0dc5aef11af132cf8
 
 # Required for ./run --with-infra clone unless FERRUM_GA4GH_ALLOW_UNPINNED=1.
-# ga4gh-infra-v0.2.18 (043e91c), the tag Ferrum main VERSIONS.lock names. 0.2.17 was the security release:
+# ga4gh-infra-v0.2.19 (b87aa8a), the tag Ferrum main VERSIONS.lock names. 0.2.17 was the security release:
 # published secrets and signing keys are refused; ./run generates keys (make prepare-secrets).
 # 0.2.14 published no images (its Dockerfiles did not copy docs/ads/openapi.yaml).
-GA4GH-INFRA-git=043e91c2c73d9b7781f8a804582f7b4b5079b052
+GA4GH-INFRA-git=b87aa8ae946713a4bab71671e09b844e83eab7ae
 
 # Executor images (compose / WDL / Nextflow)
 Cromwell-image=broadinstitute/cromwell:93-0232cbd
