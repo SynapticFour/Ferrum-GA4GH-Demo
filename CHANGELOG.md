@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Licence texts:** README, NOTICE and `docs/ECOSYSTEM.md` named Ferrum and Ferrum Lab Kit as BUSL-1.1. Both are Apache-2.0 (Ferrum since v0.3.11).
+
 - Pin Ferrum v0.5.7 (`9fde0000`).
 
 - Pin Ferrum v0.5.6 (`6d32cd11`).

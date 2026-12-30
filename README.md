@@ -84,7 +84,7 @@ The run in this table used Ferrum v0.3.24. No run is recorded yet for the v0.5.1
 
 ## Licence
 
-This repository is Apache License 2.0. The file is [LICENSE](LICENSE). Ferrum remains BUSL-1.1 (see [NOTICE](NOTICE)).
+This repository is Apache License 2.0. The file is [LICENSE](LICENSE). The pinned Ferrum version is Apache License 2.0 as well (see [NOTICE](NOTICE)).
 
 ## Website
 
