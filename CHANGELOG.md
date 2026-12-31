@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **The test data have something to find.** The synthetic reference was 500 times A, 500 times C and so on, with the only variant on an edge. A caller cannot place reads there, so precision, recall and F1 were 0 and the documentation called that expected. The reference now looks like a genome, the reads cover it 40 times, and there are two variants, one on both chromosomes and one on a single one. The caller still does not see them. Old test data are replaced by the next `./run`.
+
+- **`./run --macro` runs on GitHub**, on x86_64, for each change to the workflow, the test data or the pins.
+
 - **An older checkout runs again after `git pull`.** The demo keeps its own copy of Ferrum under `.cache/stack` and refused to start when the pin had moved on. The copy now follows the pin. A folder named with `FERRUM_SRC`, or a copy with changes in it, is left alone.
 
 - **The WDL path of `./run` starts its containers again (#16).** With Ferrum v0.3.25 to v0.5.20 the default `./run` ended in `EXECUTOR_ERROR`: Ferrum turns Cromwell's hash lookup off, and Cromwell 93-0232cbd then never gets the image name. The demo now names Cromwell 91. The last recorded run is still the one on v0.3.24; no new `./run` is recorded with this change.
