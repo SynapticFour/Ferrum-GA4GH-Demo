@@ -138,6 +138,17 @@ export FERRUM_SRC FERUM_SRC
 _pin="$(awk -F= '/^Ferrum-git=/{print $2; exit}' "$ROOT/PINNED_VERSIONS.txt" 2>/dev/null || true)"
 _pin="${_pin// /}"
 _allow_unpin="${FERRUM_GA4GH_ALLOW_UNPINNED:-0}"
+# The demo's own copies under .cache/stack follow the pins, for example after a `git pull` here. A
+# folder that the caller named, or one with changes in it, is left alone and refused below.
+follow_pin() { # folder pin
+  [[ -n "$2" && -d "$1/.git" && "$(dirname "$1")" == "$ROOT/.cache/stack" ]] || return 0
+  [[ "$(git -C "$1" rev-parse HEAD)" != "$2" ]] || return 0
+  [[ -z "$(git -C "$1" status --porcelain --untracked-files=no)" ]] || return 0
+  echo "[demo] moving $(basename "$1") to the pinned commit $2"
+  git -C "$1" fetch --depth 1 origin "$2"
+  git -C "$1" checkout --quiet --detach "$2"
+}
+[[ "$_allow_unpin" == "1" ]] || follow_pin "$FERRUM_SRC" "$_pin"
 if [[ ! -d "$FERRUM_SRC/.git" ]]; then
   echo "[demo] cloning Ferrum into $FERRUM_SRC ..."
   mkdir -p "$(dirname "$FERRUM_SRC")"
@@ -166,6 +177,7 @@ GA4GH_INFRA_SRC="${GA4GH_INFRA_SRC:-$(dirname "$FERRUM_SRC")/ga4gh-infra}"
 if [[ "${FERRUM_GA4GH_WITH_INFRA:-0}" == "1" ]]; then
   _infra_pin="$(awk -F= '/^GA4GH-INFRA-git=/{print $2; exit}' "$ROOT/PINNED_VERSIONS.txt" 2>/dev/null || true)"
   _infra_pin="${_infra_pin// /}"
+  [[ "$_allow_unpin" == "1" ]] || follow_pin "$GA4GH_INFRA_SRC" "$_infra_pin"
   if [[ ! -d "$GA4GH_INFRA_SRC/.git" ]]; then
     if [[ -z "$_infra_pin" && "$_allow_unpin" != "1" ]]; then
       echo "[demo] PINNED_VERSIONS.txt has empty GA4GH-INFRA-git=; set a SHA or FERRUM_GA4GH_ALLOW_UNPINNED=1" >&2
