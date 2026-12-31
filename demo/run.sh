@@ -229,6 +229,14 @@ if [[ -d "$FERRUM_SRC/.git" ]]; then
     2>/dev/null || true
 fi
 
+# Synthetic data of the first kind had nothing in it that a caller could find. Make them again.
+if grep -q '^synthetic=1 ' "$ROOT/data/synthetic_manifest.txt" 2>/dev/null; then
+  echo "[demo] replacing the old synthetic test data"
+  rm -f "$ROOT"/data/{ref_slice.fa,ref_slice.fa.fai,reads.sam,na12878_slice.bam,na12878_slice.bam.bai} \
+    "$ROOT"/data/{truth_raw.vcf,truth_slice.vcf.gz,truth_slice.vcf.gz.tbi,bench_slice.bed,synthetic_manifest.txt}
+  bash "$ROOT/scripts/gen_synthetic_giab_subset.sh"
+fi
+
 echo "[demo] fetching GIAB / Platinum subset (falls back to synthetic on failure)..."
 set +e
 bash "$ROOT/scripts/fetch_giab_subset.sh"

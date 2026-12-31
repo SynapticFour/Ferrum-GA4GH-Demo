@@ -9,54 +9,69 @@ BCFTOOLS_IMAGE="${BCFTOOLS_IMAGE:-quay.io/biocontainers/bcftools:1.20--h8b25389_
 PLATFORM="${DOCKER_PLATFORM:---platform linux/amd64}"
 
 python3 - "$DATA" <<'PY'
-import os, random, subprocess, sys
+import random, sys
 from pathlib import Path
 
 data = Path(sys.argv[1])
-seq = (
-    "A" * 500 + "C" * 500 + "G" * 500 + "T" * 500 + "N" * 1000 + "A" * 1000
-)
-assert len(seq) == 4000
-snp_pos = 2000
-ref_base = seq[snp_pos - 1]
-alt_base = "G" if ref_base != "G" else "C"
+rng = random.Random(22)
+length, read_len, depth = 4000, 100, 40
+
+
+def base(previous):
+    """Like a genome in what a caller needs: every place is unique, no letter more than three times
+    in a row. Earlier test data were 500 times A, then 500 times C and so on, with the variant on the
+    edge. No caller that assembles reads can place anything there, so the result was always 0."""
+    choice = rng.choices("ACGT", (29, 21, 21, 29))[0]
+    return base(previous) if previous[-3:] == choice * 3 else choice
+
+
+seq = ""
+while len(seq) < length:
+    seq += base(seq)
+
+# Position (from 1) and genotype. Both lie far enough from each other for every read to hold one.
+truth = {1950: "1/1", 2110: "0/1"}
+alt = {pos: {"A": "G", "G": "A", "C": "T", "T": "C"}[seq[pos - 1]] for pos in truth}
 
 fa = data / "ref_slice.fa"
 fa.write_text(">22\n" + "\n".join(seq[i : i + 60] for i in range(0, len(seq), 60)) + "\n")
 
-sam_lines = [
+first, last = 1600, 2400
+reads = []
+for n in range((last - first) * depth // read_len):
+    start = rng.randint(first, last - read_len)
+    carries = rng.random() < 0.5  # which of the two chromosomes this read is from
+    read = list(seq[start - 1 : start - 1 + read_len])
+    for pos, genotype in truth.items():
+        if 0 <= pos - start < read_len and (genotype == "1/1" or carries):
+            read[pos - start] = alt[pos]
+    for i in range(read_len):  # one wrong letter in 500, as a sequencer makes them
+        if rng.random() < 0.002:
+            read[i] = rng.choice("ACGT")
+    reads.append((start, n, rng.choice((0, 16)), "".join(read)))
+sam = [
     "@HD\tVN:1.6\tSO:coordinate",
-    "@RG\tID:rg1\tSM:NA12878",
-    f"@SQ\tSN:22\tLN:{len(seq)}",
+    f"@SQ\tSN:22\tLN:{length}",
+    "@RG\tID:rg1\tSM:NA12878\tPL:ILLUMINA\tLB:synthetic",
 ]
-random.seed(1)
-read_len = 80
-for i in range(120):
-    start = snp_pos - read_len // 2 + (i % 7) - 3
-    start = max(1, min(start, len(seq) - read_len + 1))
-    read_seq = list(seq[start - 1 : start - 1 + read_len])
-    idx = snp_pos - start
-    if 0 <= idx < read_len:
-        read_seq[idx] = alt_base
-    read_seq = "".join(read_seq)
-    qual = "I" * read_len
-    sam_lines.append(
-        f"r{i}\t0\t22\t{start}\t60\t{read_len}M\t*\t0\t0\t{read_seq}\t{qual}\tRG:Z:rg1"
-    )
-(data / "reads.sam").write_text("\n".join(sam_lines) + "\n")
+sam += [
+    f"r{n}\t{flag}\t22\t{start}\t60\t{read_len}M\t*\t0\t0\t{read}\t{'I' * read_len}\tRG:Z:rg1"
+    for start, n, flag, read in sorted(reads)
+]
+(data / "reads.sam").write_text("\n".join(sam) + "\n")
 
-vcf = f"""##fileformat=VCFv4.2
-##contig=<ID=22,length={len(seq)}>
-##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
-#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tSAMPLE
-22\t{snp_pos}\t.\t{ref_base}\t{alt_base}\t60\t.\t.\tGT\t1/1
-"""
-(data / "truth_raw.vcf").write_text(vcf)
+vcf = [
+    "##fileformat=VCFv4.2",
+    f"##contig=<ID=22,length={length}>",
+    '##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">',
+    "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tSAMPLE",
+]
+vcf += [f"22\t{pos}\t.\t{seq[pos - 1]}\t{alt[pos]}\t60\t.\t.\tGT\t{gt}" for pos, gt in truth.items()]
+(data / "truth_raw.vcf").write_text("\n".join(vcf) + "\n")
 
-reg_start, reg_end = snp_pos - 300, snp_pos + 300
-(data / "bench_slice.bed").write_text(f"22\t{reg_start-1}\t{reg_end}\n")
+(data / "bench_slice.bed").write_text("22\t1699\t2300\n")
 (data / "synthetic_manifest.txt").write_text(
-    f"synthetic=1 chrom=22 snp_pos={snp_pos} ref={ref_base} alt={alt_base}\n"
+    "synthetic=2 chrom=22 " + " ".join(f"{pos}{seq[pos - 1]}>{alt[pos]}:{gt}" for pos, gt in truth.items()) + "\n"
 )
 PY
 

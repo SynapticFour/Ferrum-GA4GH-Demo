@@ -24,15 +24,15 @@ def _hap_cell(bench: dict, key: str) -> str:
 
 
 def _readme_happy_summary(bench: dict, root: Path) -> str:
-    """README first screen: hap.py ran, but 0.0 F1 must not look like a failed product."""
+    """README first screen. The synthetic data hold two variants a caller can find, so 0 is a finding."""
     if _hap_withdrawn(bench):
         return "withdrawn — do not cite (see docs/CLAIMS.md)"
     synthetic = (root / "data" / "synthetic_manifest.txt").is_file()
     f1 = bench.get("f1_score")
     if synthetic and f1 in (0, 0.0):
         return (
-            "ran (blind caller). F1 0 is expected on this tiny synthetic interval "
-            "(GATK may emit no variants) — not a Ferrum failure. Numbers: docs/benchmark.md"
+            "ran (blind caller) and found none of the variants that are in the test data (F1 0). "
+            "Look into it before citing this run. Numbers: docs/benchmark.md"
         )
     f1_s = "n/a" if f1 is None else str(f1)
     return f"this slice only, not a GIAB paper (F1 {f1_s}). See docs/benchmark.md"
@@ -351,8 +351,8 @@ Artefacts: `results/benchmark.phase2_plain.json`, `results/benchmark.phase2_cryp
         and (bench.get("f1_score") in (0, 0.0) or bench.get("precision") in (0, 0.0))
     ):
         f1_note = (
-            "\n*F1/precision 0 on a tiny synthetic slice with a **blind** caller is expected "
-            "(GATK may emit no variants). That is not a Ferrum product failure.*\n"
+            "\n*F1 is 0: the caller found none of the variants that are in the synthetic data. "
+            "Look into it before citing this run.*\n"
         )
 
     bench_md = f"""# Benchmark (hap.py)

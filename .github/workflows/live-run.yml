@@ -1,39 +1,59 @@
-# Full GATK/Cromwell `./run` — not default PR CI.
+# The whole demo on x86_64: `./run --macro` builds the pinned Ferrum, runs the WDL with GATK twice,
+# from plain and from Crypt4GH objects, and compares with the variants that are in the test data.
 #
-# Needs ~8 GB RAM, large images, and a workstation or a runner that already
-# has Docker + sibling cache. GitHub-hosted ubuntu-latest is not evidence.
-# Suite 2026.08-draft: schedule + dispatch only.
-name: Live ./run (not PR evidence)
+# The result is about synthetic reads of 4,000 bases. It is no GIAB benchmark and no conformance test.
+name: Live ./run
 
 on:
-  # Weekly hosted run paused — it only proved that GitHub-hosted is not
-  # ./run evidence (red X every Monday). Restore the cron when a capable
-  # runner has FERRUM_GA4GH_LIVE_RUN=1.
-  # schedule:
-  #   - cron: "0 4 * * 1"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/live-run.yml"
+      - "PINNED_VERSIONS.txt"
+      - "benchmark/**"
+      - "demo/**"
+      - "run"
+      - "scripts/gen_synthetic_giab_subset.sh"
+      - "workflows/**"
 
 concurrency:
-  group: live-run
+  group: live-run-${{ github.ref }}
   cancel-in-progress: true
 
-jobs:
-  hosted-is-not-proof:
-    if: ${{ vars.FERRUM_GA4GH_LIVE_RUN != '1' }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: GitHub-hosted is not ./run evidence
-        run: |
-          echo "This workflow does not run GATK on github-hosted runners."
-          echo "Live proof is ./run on a workstation. Set variable FERRUM_GA4GH_LIVE_RUN=1 only on a capable runner."
-          echo "A green unit CI job is not this job."
-          echo "::notice::Skipped — GitHub-hosted is not ./run evidence."
+permissions:
+  contents: read
 
+jobs:
   live-run:
-    if: ${{ vars.FERRUM_GA4GH_LIVE_RUN == '1' }}
+    name: ./run --macro on x86_64
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
-      - name: ./run
-        run: ./run
+
+      - name: Make room
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+
+      # Made here and not left to ./run, which would first try to fetch public data.
+      - name: Test data
+        run: bash scripts/gen_synthetic_giab_subset.sh
+
+      - run: ./run --macro
+
+      - name: Both passes found exactly the variants that are there
+        run: |
+          set -euo pipefail
+          for pass in plain crypt4gh; do
+            echo "== $pass"
+            jq -c '[.. | objects | select(has("f1_score")) | {precision, recall, f1_score, caller_uses_truth_alleles}]' "results/phase2_pass_$pass.json"
+            jq -e '[.. | objects | select(has("f1_score"))] | length > 0 and all(.f1_score == 1 and .caller_uses_truth_alleles != true)' "results/phase2_pass_$pass.json" > /dev/null
+          done
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: live-run
+          path: |
+            results/*.json
+            results/*.csv
+          retention-days: 90

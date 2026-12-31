@@ -24,7 +24,7 @@ class TestDocsHonesty(unittest.TestCase):
         # First screen must not look like a failed product scoreboard.
         self.assertNotIn("| F1 | 0.0 |", readme)
         self.assertNotIn("| Precision | 0.0 |", readme)
-        self.assertIn("not a Ferrum failure", readme)
+        self.assertIn("a fault of the test data, not a result", readme)
 
     def test_readme_happy_summary_explains_zero_f1(self):
         import importlib.util
@@ -36,7 +36,7 @@ class TestDocsHonesty(unittest.TestCase):
         assert spec.loader is not None
         spec.loader.exec_module(mod)
         # data/synthetic_manifest.txt is gitignored. _readme_happy_summary
-        # explains F1 0 as expected only when that local marker is present.
+        # calls F1 0 a finding only when that local marker is present.
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root / "data").mkdir()
@@ -52,7 +52,7 @@ class TestDocsHonesty(unittest.TestCase):
                 },
                 root,
             )
-        self.assertIn("expected", text.lower())
+        self.assertIn("found none", text.lower())
         self.assertNotIn("| F1 | 0.0 |", text)
 
     def test_decisions_does_not_claim_in_repo_video_script(self):
