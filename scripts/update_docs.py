@@ -351,8 +351,8 @@ Artefacts: `results/benchmark.phase2_plain.json`, `results/benchmark.phase2_cryp
         and (bench.get("f1_score") in (0, 0.0) or bench.get("precision") in (0, 0.0))
     ):
         f1_note = (
-            "\n*F1/precision 0 on a tiny synthetic slice with a **blind** caller is expected "
-            "(GATK may emit no variants). That is not a Ferrum product failure.*\n"
+            "\n*F1 is 0: the caller found none of the variants that are in the synthetic data. "
+            "Look into it before citing this run.*\n"
         )
 
     bench_md = f"""# Benchmark (hap.py)
