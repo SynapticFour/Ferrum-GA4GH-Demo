@@ -7,9 +7,9 @@
 # Deprecated alias (typo in early docs): FERUM_SRC
 
 # Required unless FERRUM_GA4GH_ALLOW_UNPINNED=1. Empty pin = demo refuses to clone.
-# Ferrum v0.5.23 tag (commit, not the annotated tag object). Stock pin — no overlay.
+# Ferrum v0.5.25 tag (commit, not the annotated tag object). Stock pin — no overlay.
 # Ferrum-only DRS calls (ingest, stream) use /api/v1/drs (Ferrum ADR-042).
-Ferrum-git=f247005833074e46f57029f67e2f425d27abbba8
+Ferrum-git=c1043515d8b1b6b476af33e4c3c6e4c2663f479d
 
 # Required for ./run --with-infra clone unless FERRUM_GA4GH_ALLOW_UNPINNED=1.
 # ga4gh-infra-v0.2.19 (b87aa8a), the tag Ferrum main VERSIONS.lock names. 0.2.17 was the security release:
